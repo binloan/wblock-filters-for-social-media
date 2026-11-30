@@ -1,0 +1,15 @@
+{
+  "_comment": "Exact upstream line -> replacement lines (array). Used where agtree's automatic conversion is wrong or Safari cannot express the rule. Empty array drops the rule.",
+  "www.youtube.com##:matches-path(/^(?!\\/feed\\/history).*$/)ytd-reel-shelf-renderer": [
+    "www.youtube.com##ytd-reel-shelf-renderer"
+  ],
+  "m.youtube.com##:matches-path(/^(?!\\/feed\\/history).*$/)ytm-reel-shelf-renderer": [
+    "m.youtube.com##ytm-reel-shelf-renderer"
+  ],
+  "m.youtube.com##:matches-path(/^(?!\\/feed\\/history).*$/)ytm-shorts-lockup-view-model:upward(ytm-rich-section-renderer)": [
+    "m.youtube.com#?#ytm-shorts-lockup-view-model:upward(ytm-rich-section-renderer)"
+  ],
+  "m.youtube.com##:matches-path(/^\\/$/).tab-content": [
+    "[$path=/^\\/$/]m.youtube.com##.tab-content"
+  ]
+}

@@ -1,0 +1,26 @@
+! Title: Social Media Distractions: Reddit
+! Description: Hides Reddit feed distractions (wBlock / AdGuard syntax).
+! Version: 2026-11-30-bfd55d83
+! Expires: 1 day
+! Homepage: https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media
+! License: MIT (c) 2025 Bevíz László, converted for wBlock/AdGuard syntax
+
+
+www.reddit.com##shreddit-app[pagetype="home"] .main-container
+www.reddit.com##shreddit-app[pagetype="popular"] #subgrid-container
+www.reddit.com##shreddit-app[pagetype="all"] .main-container
+www.reddit.com##shreddit-app[pagetype="explore"] #main-content
+www.reddit.com##shreddit-app[pagetype="news"] #main-content
+
+! Start of Reddit trending dropdown rules
+! LOGGED IN rules
+www.reddit.com###section_0_pipeline_1_trending_query
+www.reddit.com###section_0_pipeline_1_trending_query ~ *
+
+! LOGGED OUT rules
+www.reddit.com###search-dropdown-results-container > div:has(svg[icon-name="trend"])
+www.reddit.com###search-dropdown-results-container > div:has(svg[icon-name="trend"]) ~ *
+! End of Reddit trending dropdown rules
+
+! Remove suggested posts below Reddit posts (right sidebar)
+www.reddit.com##faceplate-tracker[noun="discovery_unit"]

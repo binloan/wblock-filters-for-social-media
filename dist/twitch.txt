@@ -1,0 +1,13 @@
+! Title: Social Media Distractions: Twitch
+! Description: Hides Twitch feed distractions (wBlock / AdGuard syntax).
+! Version: 2026-11-30-caa0eff8
+! Expires: 1 day
+! Homepage: https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media
+! License: MIT (c) 2025 Bevíz László, converted for wBlock/AdGuard syntax
+
+
+www.twitch.tv##[aria-label="Recommended Channels"]
+www.twitch.tv##[aria-label="Recommended Categories"]
+www.twitch.tv##[aria-label="Live Channels"]
+www.twitch.tv##[aria-label*="Viewers Also Watch"]
+www.twitch.tv##main:has(#front-page-main-content)

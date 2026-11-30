@@ -1,0 +1,14 @@
+{
+  "name": "wblock-social-media-filters-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs --fetch",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@adguard/agtree": "^4.4.0",
+    "@adguard/scriptlets": "^2.6.0"
+  }
+}
