@@ -23,6 +23,11 @@ Convert `BevizLaszlo/UBlock-Filters-for-Social-Media` (uBO syntax) into an AdGua
 - [x] Public-ready: README, LICENSE, THIRD_PARTY_NOTICES, .gitattributes
 - [ ] Hosting: user pushes to GitHub, adds URL in wBlock
 
+## Follow-up: nothing hides (reported by user)
+- User tested Instagram + YouTube on iPhone: list enabled with rule count > 0, Scripts extension allowed, still nothing hidden.
+- Added `custom/instagram.txt`, `custom/youtube.txt`: Reels/Shorts buttons + feed items, link-based selectors.
+- [ ] Root cause unknown. Wanted to run SafariConverterLib 4.3.0 (wBlock 3.2.3's pinned converter) in a Swift Linux container to inspect its compiled output; sandbox denied it. Needs user decision.
+
 ## Decisions
 - Drop upstream's "except `/feed/history`" lookahead on YouTube Shorts shelf rules (not expressible in Safari regex). Side effect: Shorts shelf also hidden on history page.
 - Output: one combined list + one list per platform.

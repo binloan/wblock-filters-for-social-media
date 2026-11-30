@@ -5,7 +5,8 @@ Pipeline in `scripts/build.mjs`:
 1. Split upstream `filterlist.txt` by `! ----- NAME FILTERS -----` markers (same markers upstream's `split_list.py` uses).
 2. Per line: an exact match in `scripts/overrides.json` wins; otherwise `@adguard/agtree` `RawRuleConverter.convertToAdg`.
 3. `fixScriptlet` post-processes the json-prune scriptlets.
-4. Write `dist/<platform>.txt` and `dist/social-media-distractions.txt`. A file is rewritten only when its rule body changed (version line = date + body hash).
+4. Append `custom/<platform>.txt` (hand-written, no conversion) to the platform's rules.
+5. Write `dist/<platform>.txt` and `dist/social-media-distractions.txt`. A file is rewritten only when its rule body changed (version line = date + body hash).
 
 ## What changes
 

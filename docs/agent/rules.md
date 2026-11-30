@@ -1,6 +1,7 @@
 # Project rules for agents
 
 - Output lists are **AdGuard syntax** for wBlock 3.2.3 (SafariConverterLib + AdGuard scriptlets). No uBO-only operators in `dist/`.
+- Hand-written rules live in `custom/<platform>.txt` (AdGuard syntax) and are appended to that platform on build. Upstream syncs never touch them.
 - Never hand-edit `dist/`; change `scripts/build.mjs` or `scripts/overrides.json`, then rebuild.
 - `$path` regex must be Safari-safe (no lookaround or backrefs). `scripts/check.mjs` enforces it.
 - Keep upstream attribution: `upstream/LICENSE` and the header line in `dist/`.

@@ -1,5 +1,6 @@
 // Convert the upstream uBO social-media list to AdGuard syntax for wBlock.
 // Usage: node build.mjs [--fetch]   (run from anywhere; paths are repo-relative)
+// Hand-written rules in custom/<platform>.txt are appended to the matching platform.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -9,6 +10,7 @@ import { RawRuleConverter } from '@adguard/agtree';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UPSTREAM_DIR = path.join(ROOT, 'upstream');
 const DIST_DIR = path.join(ROOT, 'dist');
+const CUSTOM_DIR = path.join(ROOT, 'custom');
 const UPSTREAM_RAW = 'https://raw.githubusercontent.com/BevizLaszlo/UBlock-Filters-for-Social-Media/main';
 const HOMEPAGE = 'https://github.com/binloan/wblock-filters-for-social-media';
 const UPSTREAM = 'https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media';
@@ -37,9 +39,7 @@ function fixScriptlet(rule) {
   const args = [...m[2].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((a) => a[1]);
   let [name, ...rest] = args;
   if (name.startsWith('ubo-') && NATIVE_SCRIPTLETS.includes(name.slice(4))) name = name.slice(4);
-  if (name !== 'json-prune' && name !== 'json-prune-xhr-response' && name !== 'json-prune-fetch-response') {
-    return rule;
-  }
+  if (!NATIVE_SCRIPTLETS.includes(name)) return rule;
   if (rest[2] === 'propsToMatch') rest = [rest[0], rest[1] ?? '', rest[3] ?? ''];
   return `${m[1]}#%#//scriptlet(${[name, ...rest].map((a) => `'${a}'`).join(', ')})`;
 }
@@ -72,6 +72,14 @@ function convert(text) {
   return { sections, problems };
 }
 
+// Hand-written rules are already AdGuard syntax; check.mjs validates them with the rest.
+function customRules(platform) {
+  const file = path.join(CUSTOM_DIR, `${platform}.txt`);
+  if (!fs.existsSync(file)) return [];
+  const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  return ['', `! ----- custom rules (${platform}) -----`, ...text.split('\n')];
+}
+
 function bodyOf(lines) {
   const trimmed = [...lines];
   while (trimmed.at(-1) === '') trimmed.pop();
@@ -98,8 +106,7 @@ const withoutDate = (text) => text.replace(/^! Version: \d{4}-\d{2}-\d{2}-/m, '!
 function writeList(file, title, description, body) {
   const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 8);
   const target = path.join(DIST_DIR, file);
-  const content = `${header(title, description, hash)}
-${body}`;
+  const content = `${header(title, description, hash)}\n${body}`;
   if (fs.existsSync(target) && withoutDate(fs.readFileSync(target, 'utf8')) === withoutDate(content)) return false;
   fs.writeFileSync(target, content);
   return true;
@@ -124,11 +131,11 @@ async function main() {
   let changed = 0;
 
   const all = [];
-  for (const [platform, lines] of sections) {
-    const body = bodyOf(lines);
+  for (const [platform, upstreamLines] of sections) {
+    const lines = [...upstreamLines, ...customRules(platform)];
     expected.add(`${platform}.txt`);
     if (writeList(`${platform}.txt`, `Social Media Distractions: ${pretty(platform)}`,
-      `Hides ${pretty(platform)} feed distractions (wBlock / AdGuard syntax).`, body)) changed++;
+      `Hides ${pretty(platform)} feed distractions (wBlock / AdGuard syntax).`, bodyOf(lines))) changed++;
     all.push(`! ----- ${platform.toUpperCase()} -----`, ...lines, '');
   }
   expected.add('social-media-distractions.txt');

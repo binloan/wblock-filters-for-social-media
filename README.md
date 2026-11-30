@@ -16,6 +16,8 @@ It is the excellent [uBlock Origin Filters for Social Media](https://github.com/
 | Twitch | Home feed, recommended channels |
 | LinkedIn | Feed |
 
+Instagram Reels and YouTube Shorts (bottom-bar buttons, feed suggestions, direct pages) are additionally covered by hand-written rules in [`custom/`](custom/), because upstream only partly covers them on mobile.
+
 ## Add to wBlock
 
 Use one of these URLs as a custom list:
