@@ -12,6 +12,13 @@ const UBO_ONLY = [':has-text(', ':matches-path(', ':xpath(', ':min-text-length('
 // Safari's content-blocker regex has no lookaround, backreferences or lazy/named groups.
 const SAFARI_UNSAFE_REGEX = /\(\?[!=<:]|\\[1-9]|\(\?P?<|[*+?}]\?/;
 
+// Approximation of wBlock/SafariConverterLib routing: extended CSS (#?#), scriptlets/JS (#%#),
+// CSS injection (#$#) and `$path` rules go to the wBlock Scripts extension, which iOS does not
+// run in Home Screen web apps. Plain `##` rules (incl. :has on Safari 16.4+) stay native.
+export function needsExtension(rule) {
+  return /#\?#|#%#|#\$#|#\$\?#/.test(rule) || rule.startsWith('[$path');
+}
+
 export function checkRule(rule) {
   const errs = [];
   for (const tok of UBO_ONLY) if (rule.includes(tok)) errs.push(`uBO-only syntax ${tok}`);
@@ -34,14 +41,18 @@ function main() {
   if (!files.length) { console.error('dist/ has no lists; run build first'); process.exit(1); }
   let bad = 0;
   let rules = 0;
+  const split = {}; // list -> [native, extension-only]
   for (const f of files) {
     for (const line of fs.readFileSync(path.join(DIST, f), 'utf8').split('\n')) {
       if (!line.trim() || line.startsWith('!')) continue;
       rules++;
+      (split[f] ??= [0, 0])[needsExtension(line) ? 1 : 0]++;
       for (const e of checkRule(line)) { bad++; console.error(`${f}: ${e}\n    ${line.slice(0, 160)}`); }
     }
   }
   console.log(`${files.length} lists, ${rules} rules checked, ${bad} problem(s)`);
+  console.log('Native (also in iOS Home Screen web apps) / extension-only (Safari tabs only):');
+  for (const [f, [n, e]] of Object.entries(split)) console.log(`  ${f.padEnd(34)} ${n} / ${e}`);
   process.exit(bad ? 1 : 0);
 }
 

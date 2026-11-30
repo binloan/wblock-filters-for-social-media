@@ -1,24 +1,26 @@
 ! Hand-written rules (not from upstream). Goal: no Shorts on YouTube.
 ! Selectors use text and links (href), not class names, so they survive redesigns.
+! Plain `##` rules (with :has) compile into Safari's native content blocker and also work
+! inside iOS Home Screen web apps. `#?#` rules need the wBlock Scripts extension (Safari only).
 
-! Shorts button in the bottom bar (mobile web)
+! Shorts button in the bottom bar (mobile web) - matched by its text
 m.youtube.com#?#ytm-pivot-bar-item-renderer:contains(/Shorts/)
 ! Shorts button in the sidebar and tabs (desktop layout)
 www.youtube.com#?#ytd-guide-entry-renderer:contains(/^\s*Shorts\s*$/)
 www.youtube.com#?#ytd-mini-guide-entry-renderer:contains(/Shorts/)
 
 ! Shorts in feeds, search, related videos and channels: any item linking to /shorts/
-m.youtube.com#?#ytm-rich-item-renderer:has(a[href^="/shorts/"])
-m.youtube.com#?#ytm-video-with-context-renderer:has(a[href^="/shorts/"])
-m.youtube.com#?#ytm-compact-video-renderer:has(a[href^="/shorts/"])
-m.youtube.com#?#ytm-reel-item-renderer
+m.youtube.com##ytm-rich-item-renderer:has(a[href^="/shorts/"])
+m.youtube.com##ytm-video-with-context-renderer:has(a[href^="/shorts/"])
+m.youtube.com##ytm-compact-video-renderer:has(a[href^="/shorts/"])
+m.youtube.com##ytm-reel-item-renderer
 m.youtube.com##ytm-reel-shelf-renderer
-www.youtube.com#?#ytd-rich-item-renderer:has(a[href^="/shorts/"])
-www.youtube.com#?#ytd-video-renderer:has(a[href^="/shorts/"])
-www.youtube.com#?#ytd-compact-video-renderer:has(a[href^="/shorts/"])
-www.youtube.com#?#ytd-grid-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-compact-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-grid-video-renderer:has(a[href^="/shorts/"])
 www.youtube.com##ytd-reel-shelf-renderer
 
-! Direct visit of a Shorts page (applies on a full page load only)
+! Direct visit of a Shorts page (extension only; applies on a full page load only)
 [$path=/^\/shorts\//]m.youtube.com##body
 [$path=/^\/shorts\//]www.youtube.com##body

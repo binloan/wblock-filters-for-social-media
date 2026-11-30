@@ -1,16 +1,18 @@
 ! Hand-written rules (not from upstream). Goal: no Reels on Instagram.
 ! Selectors use links (href), not Instagram's obfuscated class names, so they survive redesigns.
+! All rules below use plain `##` (with :has) so wBlock compiles them into Safari's native
+! content blocker. That is what still works inside iOS Home Screen web apps.
 
 ! Reels button: bottom bar (mobile), sidebar (desktop)
 instagram.com##a[href="/reels/"]
-instagram.com#?#div:has(> a[href="/reels/"])
+instagram.com##div:has(> a[href="/reels/"])
 ! Reels tab on profiles
 instagram.com##a[href$="/reels/"]
 
 ! Reels in the feed: posts whose link points to /reel/
-instagram.com#?#article:has(a[href*="/reel/"])
+instagram.com##article:has(a[href*="/reel/"])
 ! Reels tiles (suggested reels, profile grids, explore)
 instagram.com##a[href*="/reel/"]
 
-! Direct visit of the Reels page (applies on a full page load only)
+! Direct visit of the Reels page (extension only; applies on a full page load only)
 [$path=/^\/reels?\//]instagram.com##body

@@ -36,3 +36,14 @@ wBlock re-downloads the list on its update schedule, but the file only changes w
 - Use one content blocker only. Disable uBlock Origin Lite and similar when testing.
 - Instagram and Facebook use obfuscated class names that change. If something comes back, wait for the upstream fix; an update of the list fixes it once upstream does.
 - YouTube: the Shorts shelf is also hidden on the watch-history page (upstream's exception cannot be expressed in Safari).
+
+## Home Screen web apps (PWAs)
+
+On iOS, a site added to the Home Screen as a **web app** runs without Safari extensions, so wBlock Scripts does nothing there. Only rules wBlock compiles into Safari's native content blocker still apply.
+
+- **Works in web apps:** plain hide rules, including the Instagram Reels and YouTube Shorts rules in [`custom/`](../custom/) (buttons and feed items).
+- **Safari only:** scriptlets (Instagram "suggested" removal) and extended-CSS rules (`:contains`, `:upward`). `npm run check` prints how many rules fall into each group.
+
+For full coverage, add the site to the Home Screen with **Open as Web App** turned off (iOS 26): it then opens in Safari and wBlock works normally. This workaround comes from the wBlock maintainer ([issue #483](https://github.com/0xCUB3/wBlock/issues/483)); I have not verified it on a device.
+
+Background: [WebKit bug 238151](https://bugs.webkit.org/show_bug.cgi?id=238151), [wBlock #144](https://github.com/0xCUB3/wBlock/issues/144).

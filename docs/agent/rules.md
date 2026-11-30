@@ -2,6 +2,7 @@
 
 - Output lists are **AdGuard syntax** for wBlock 3.2.3 (SafariConverterLib + AdGuard scriptlets). No uBO-only operators in `dist/`.
 - Hand-written rules live in `custom/<platform>.txt` (AdGuard syntax) and are appended to that platform on build. Upstream syncs never touch them.
+- Prefer plain `##` rules (`:has()` is fine) over `#?#`: wBlock compiles them natively (Safari 16.4+), so they also work in iOS Home Screen web apps. Use `#?#` only when `:contains`/`:upward` is unavoidable. `check.mjs` prints the native vs extension split.
 - Never hand-edit `dist/`; change `scripts/build.mjs` or `scripts/overrides.json`, then rebuild.
 - `$path` regex must be Safari-safe (no lookaround or backrefs). `scripts/check.mjs` enforces it.
 - Keep upstream attribution: `upstream/LICENSE` and the header line in `dist/`.

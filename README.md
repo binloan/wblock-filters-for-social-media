@@ -49,6 +49,7 @@ npm run check   # validate
 ## Limits
 
 - Targets wBlock 3.2.x (AdGuard syntax). Not for uBlock Origin / uBO Lite: use the [original list](https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media) there.
+- Home Screen web apps on iOS run without Safari extensions: only native hide rules apply there, not scriptlets or extended CSS. See [docs/install-on-iphone.md](docs/install-on-iphone.md#home-screen-web-apps-pwas).
 - Class names on Instagram and Facebook change often. A rule can stop working until upstream updates it.
 - Rule problems on the sites themselves belong [upstream](https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media/issues); conversion problems belong here.
 - Rule behaviour is checked by parsing, not on a real device.

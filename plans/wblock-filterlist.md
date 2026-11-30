@@ -28,6 +28,11 @@ Convert `BevizLaszlo/UBlock-Filters-for-Social-Media` (uBO syntax) into an AdGua
 - Added `custom/instagram.txt`, `custom/youtube.txt`: Reels/Shorts buttons + feed items, link-based selectors.
 - [ ] Root cause unknown. Wanted to run SafariConverterLib 4.3.0 (wBlock 3.2.3's pinned converter) in a Swift Linux container to inspect its compiled output; sandbox denied it. Needs user decision.
 
+## Follow-up: Home Screen web apps (PWA)
+- Works in Safari now (user confirmed). In iOS PWAs only native rules apply (no Safari extensions).
+- Custom rules switched to plain `##` + `:has()` (native). `check.mjs` prints native/extension split.
+- Workaround for full coverage: add to Home Screen with "Open as Web App" off (maintainer advice, unverified).
+
 ## Decisions
 - Drop upstream's "except `/feed/history`" lookahead on YouTube Shorts shelf rules (not expressible in Safari regex). Side effect: Shorts shelf also hidden on history page.
 - Output: one combined list + one list per platform.

@@ -24,6 +24,11 @@ Pipeline in `scripts/build.mjs`:
 - agtree double-escapes backslashes in `$path` regexes.
 - SafariConverterLib only supports a Safari-compatible regex subset in `$path` and no `$path` on `#@#`. Upstream's `/^(?!\/feed\/history).*$/` (lookahead) is overridden to "no path restriction".
 
+## Native vs extension routing (verified in SafariConverterLib 4.3.0 source)
+
+- `##` + `:has()` stays native on Safari 16.4+ (`CosmeticRule.swift`). `#?#`, `#%#` scriptlets, `#$#` and `$path` rules go to the wBlock Scripts extension.
+- iOS Home Screen web apps do not run Safari extensions (wBlock issue #483), so only native rules apply there. Custom rules use `##` where possible for this reason.
+
 ## Verified
 
 - AdGuard scriptlets 2.6.0 `json-prune` handles `[-]` array wildcards (source check).
