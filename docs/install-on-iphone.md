@@ -27,12 +27,12 @@ Removing Instagram's "Suggested posts" and several hide rules need the scripts e
 1. iOS Settings → Apps → Safari → Extensions → **wBlock Scripts** → on, allow on all websites (or at least the sites in the list).
 2. Keep wBlock's per-site switches on for those sites.
 
-## 4. Auto-update on the phone
+## 4. Updates
 
-In wBlock settings set the list update schedule (daily is enough). It fetches the file the GitHub Action keeps current.
+wBlock re-downloads the list on its update schedule, but the file only changes when the repo owner rebuilds it ([docs/update-manually.md](update-manually.md)).
 
 ## Notes
 
 - Use one content blocker only. Disable uBlock Origin Lite and similar when testing.
-- Instagram and Facebook use obfuscated class names that change. If something comes back, wait for the upstream fix; the sync picks it up within a day.
+- Instagram and Facebook use obfuscated class names that change. If something comes back, wait for the upstream fix; an update of the list fixes it once upstream does.
 - YouTube: the Shorts shelf is also hidden on the watch-history page (upstream's exception cannot be expressed in Safari).

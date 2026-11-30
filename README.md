@@ -2,7 +2,7 @@
 
 A filter list for [wBlock](https://github.com/0xCUB3/wBlock) (Safari on iPhone, iPad and Mac) that hides feeds, Reels, Shorts and recommendations on social media, so you can still use the sites without the endless scroll.
 
-It is the excellent [uBlock Origin Filters for Social Media](https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media) by Bevíz László, converted to the AdGuard syntax wBlock understands (including scriptlets), and kept in sync automatically.
+It is the excellent [uBlock Origin Filters for Social Media](https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media) by Bevíz László, converted to the AdGuard syntax wBlock understands (including scriptlets).
 
 ## What it hides
 
@@ -33,13 +33,9 @@ Use one of these URLs as a custom list:
 
 Then apply changes in wBlock and enable the **wBlock Scripts** extension in Safari. Step by step: [docs/install-on-iphone.md](docs/install-on-iphone.md).
 
-## How it stays current
+## Update the list
 
-A GitHub Action runs daily: fetch upstream, convert, validate, commit if changed. wBlock picks up the new file on its own update schedule. Setup and alternatives (manual, Claude Code `/sync-filters`): [docs/keep-updated.md](docs/keep-updated.md).
-
-## Build locally
-
-Requires Node 22+.
+Manual only. Requires Node 22+. Details and the `/sync-filters` Claude Code command: [docs/update-manually.md](docs/update-manually.md).
 
 ```sh
 cd scripts
@@ -57,6 +53,6 @@ npm run check   # validate
 
 ## License and credits
 
-Scripts, workflow and docs: [MIT](LICENSE). Filter rules: MIT, © Bevíz László (upstream) and © Gijsdev (YouTube Shorts). Full notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Scripts and docs: [MIT](LICENSE). Filter rules: MIT, © Bevíz László (upstream) and © Gijsdev (YouTube Shorts). Full notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Built on [wBlock](https://github.com/0xCUB3/wBlock), [AdGuard SafariConverterLib](https://github.com/AdguardTeam/SafariConverterLib) and [AdGuard AGTree](https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/agtree). Not affiliated with any of them.

@@ -92,7 +92,7 @@ function header(title, description, bodyHash) {
   ].join('\n');
 }
 
-// Write only when the content changed (ignoring the date), so the version line does not churn daily.
+// Write only when the content changed (ignoring the date), so the version line does not churn.
 const withoutDate = (text) => text.replace(/^! Version: \d{4}-\d{2}-\d{2}-/m, '! Version: ');
 
 function writeList(file, title, description, body) {
