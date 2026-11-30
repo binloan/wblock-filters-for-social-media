@@ -85,20 +85,21 @@ function header(title, description, bodyHash) {
     `! Version: ${day}-${bodyHash}`,
     '! Expires: 1 day',
     `! Homepage: ${HOMEPAGE}`,
-    '! License: MIT (c) 2025 Bevíz László, converted for wBlock/AdGuard syntax',
+    '! License: MIT. (c) 2025 Bevíz László; YouTube Shorts rules (c) 2022 Gijsdev. Converted for wBlock/AdGuard syntax.',
     '',
   ].join('\n');
 }
 
-// Write only when the rule body changed, so the version line does not churn daily.
+// Write only when the content changed (ignoring the date), so the version line does not churn daily.
+const withoutDate = (text) => text.replace(/^! Version: \d{4}-\d{2}-\d{2}-/m, '! Version: ');
+
 function writeList(file, title, description, body) {
   const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 8);
   const target = path.join(DIST_DIR, file);
-  if (fs.existsSync(target)) {
-    const old = fs.readFileSync(target, 'utf8');
-    if (old.endsWith('\n' + body) && old.includes(`-${hash}\n`)) return false;
-  }
-  fs.writeFileSync(target, `${header(title, description, hash)}\n${body}`);
+  const content = `${header(title, description, hash)}
+${body}`;
+  if (fs.existsSync(target) && withoutDate(fs.readFileSync(target, 'utf8')) === withoutDate(content)) return false;
+  fs.writeFileSync(target, content);
   return true;
 }
 

@@ -20,7 +20,8 @@ Convert `BevizLaszlo/UBlock-Filters-for-Social-Media` (uBO syntax) into an AdGua
 - [x] `.claude/commands/sync-filters.md`: agent command for manual sync + fixing failures
 - [x] Docs: `docs/install-on-iphone.md`, `docs/keep-updated.md`, agent docs, README
 - [x] Git init + commit
-- [ ] Hosting: needs GitHub repo from user (open question, not blocking)
+- [x] Public-ready: README, LICENSE, THIRD_PARTY_NOTICES, .gitattributes
+- [ ] Hosting: user pushes to GitHub, enables Actions write permission, adds URL in wBlock
 
 ## Decisions
 - Drop upstream's "except `/feed/history`" lookahead on YouTube Shorts shelf rules (not expressible in Safari regex). Side effect: Shorts shelf also hidden on history page.
