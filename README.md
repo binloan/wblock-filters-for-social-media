@@ -1,4 +1,4 @@
-# wBlock Social Media Distractions
+# wBlock Filters for Social Media
 
 A filter list for [wBlock](https://github.com/0xCUB3/wBlock) (Safari on iPhone, iPad and Mac) that hides feeds, Reels, Shorts and recommendations on social media, so you can still use the sites without the endless scroll.
 
@@ -18,18 +18,18 @@ It is the excellent [uBlock Origin Filters for Social Media](https://github.com/
 
 ## Add to wBlock
 
-Use one of these URLs as a custom list (replace `<user>/<repo>` with this repo):
+Use one of these URLs as a custom list:
 
 | List | URL |
 |---|---|
-| Everything | `https://raw.githubusercontent.com/<user>/<repo>/main/dist/social-media-distractions.txt` |
-| Instagram | `.../dist/instagram.txt` |
-| YouTube | `.../dist/youtube.txt` |
-| Facebook | `.../dist/facebook.txt` |
-| Reddit | `.../dist/reddit.txt` |
-| X | `.../dist/x.txt` |
-| Twitch | `.../dist/twitch.txt` |
-| LinkedIn | `.../dist/linkedin.txt` |
+| Everything | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/social-media-distractions.txt` |
+| Instagram | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/instagram.txt` |
+| YouTube | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/youtube.txt` |
+| Facebook | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/facebook.txt` |
+| Reddit | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/reddit.txt` |
+| X | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/x.txt` |
+| Twitch | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/twitch.txt` |
+| LinkedIn | `https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/linkedin.txt` |
 
 Then apply changes in wBlock and enable the **wBlock Scripts** extension in Safari. Step by step: [docs/install-on-iphone.md](docs/install-on-iphone.md).
 

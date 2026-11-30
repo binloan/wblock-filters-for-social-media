@@ -1,11 +1,11 @@
 # Install on iPhone
 
-## 1. Host the list (once)
+## 1. Get the list URL
 
-wBlock loads custom lists from a URL. Put this repo on GitHub as a **public** repo. Your list URL is then:
+wBlock loads custom lists from a URL. This repo is public at https://github.com/binloan/wblock-filters-for-social-media, so the list URL is:
 
 ```
-https://raw.githubusercontent.com/<user>/<repo>/main/dist/social-media-distractions.txt
+https://raw.githubusercontent.com/binloan/wblock-filters-for-social-media/main/dist/social-media-distractions.txt
 ```
 
 Per platform instead: use `instagram.txt`, `facebook.txt`, `youtube.txt`, `reddit.txt`, `x.txt`, `twitch.txt` or `linkedin.txt`. Use either the combined list or single ones, not both.

@@ -2,6 +2,7 @@
   "name": "wblock-social-media-filters-scripts",
   "private": true,
   "license": "MIT",
+  "repository": "github:binloan/wblock-filters-for-social-media",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

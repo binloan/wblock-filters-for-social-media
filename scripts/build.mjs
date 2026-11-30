@@ -10,7 +10,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UPSTREAM_DIR = path.join(ROOT, 'upstream');
 const DIST_DIR = path.join(ROOT, 'dist');
 const UPSTREAM_RAW = 'https://raw.githubusercontent.com/BevizLaszlo/UBlock-Filters-for-Social-Media/main';
-const HOMEPAGE = 'https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media';
+const HOMEPAGE = 'https://github.com/binloan/wblock-filters-for-social-media';
+const UPSTREAM = 'https://github.com/BevizLaszlo/UBlock-Filters-for-Social-Media';
 const SECTION = /^! ----- (\w+) FILTERS -----$/i;
 const SECTION_END = /^! ----- END OF (\w+) FILTERS -----$/i;
 
@@ -85,6 +86,7 @@ function header(title, description, bodyHash) {
     `! Version: ${day}-${bodyHash}`,
     '! Expires: 1 day',
     `! Homepage: ${HOMEPAGE}`,
+    `! Source: ${UPSTREAM}`,
     '! License: MIT. (c) 2025 Bevíz László; YouTube Shorts rules (c) 2022 Gijsdev. Converted for wBlock/AdGuard syntax.',
     '',
   ].join('\n');
